@@ -13,7 +13,7 @@
         sizes="180x180"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23090b12'/%3E%3Cstop offset='100%25' stop-color='%23161b2e'/%3E%3C/linearGradient%3E%3ClinearGradient id='drift' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23ff2a85'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23bg)'/%3E%3Cpath d='M24 126 Q75 118 110 82 T154 54' fill='none' stroke='url(%23drift)' stroke-width='8' stroke-linecap='round' opacity='0.85'/%3E%3Cg transform='translate(92,84) rotate(-24)'%3E%3Crect x='-34' y='-15' width='68' height='30' rx='10' fill='%2300f0ff'/%3E%3Crect x='-22' y='-11' width='40' height='22' rx='6' fill='%230b0f1c'/%3E%3Crect x='22' y='-12' width='10' height='24' rx='3' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E"
     />
-    <title>Drift road</title>
+    <title>Drift road 3D</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -140,7 +140,7 @@
                 </div>
             </div>
 
-            <!-- Mitte: Wanted-Sterne & Live-Mission -->
+            <!-- Mitte: Wanted-Sterne, Helikopter-Boss-HP & Live-Mission -->
             <div class="flex flex-col items-center gap-1.5 flex-1 max-w-md">
                 <!-- 5-Sterne Wanted-Anzeige -->
                 <div class="glass-panel rounded-2xl px-3.5 py-1.5 flex items-center gap-2 border border-white/15">
@@ -153,6 +153,17 @@
                         <span class="star text-slate-600">★</span>
                     </div>
                     <span id="wantedStatusText" class="hidden sm:inline text-[11px] font-bold text-amber-300 ml-1">FREIE FAHRT</span>
+                </div>
+
+                <!-- Helikopter-Boss HP-Balken -->
+                <div id="heliHudBar" class="hidden glass-panel neon-border-pink rounded-xl px-3 py-1.5 w-full max-w-xs sm:max-w-sm">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span id="heliHudTitle" class="font-display font-extrabold text-pink-400 tracking-wider uppercase">HELI-BOSS (WELLE 1)</span>
+                        <span id="heliHpText" class="font-display font-bold text-white">100/100 HP</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-900/90 rounded-full overflow-hidden mt-1 border border-pink-500/30">
+                        <div id="heliHpBarFill" class="h-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 transition-all duration-150" style="width: 100%"></div>
+                    </div>
                 </div>
 
                 <!-- Live-Mission -->
@@ -237,7 +248,7 @@
         </div>
     </div>
 
-    <!-- Start- & Garage-Overlay (leicht transparent, damit das rotierende 3D-Auto live im Hintergrund glänzt) -->
+    <!-- Start- & Garage-Overlay -->
     <div id="menuOverlay" class="fixed inset-0 z-20 flex items-center justify-center p-3 sm:p-6 bg-slate-950/35 backdrop-blur-[2px]">
         <div class="glass-panel neon-border-cyan w-full max-w-4xl max-h-[92vh] rounded-3xl flex flex-col overflow-hidden">
             <!-- Header -->
@@ -284,10 +295,10 @@
                 <div id="lastRunEarned" class="font-display text-sm sm:text-base font-black text-amber-300">+0 Credits</div>
             </div>
 
-            <!-- Tab-Navigation: Garage (14 Autos) vs. 5-Stufen-Tuning -->
+            <!-- Tab-Navigation: Garage (20 Autos) vs. 5-Stufen-Tuning -->
             <div class="flex items-center gap-2 px-5 pt-3 border-b border-white/10 bg-slate-900/30">
                 <button id="tabCarsBtn" type="button" class="px-4 py-2.5 rounded-t-xl font-display text-xs sm:text-sm font-bold tracking-wider uppercase border-b-2 border-cyan-400 text-cyan-300 bg-cyan-400/10 transition">
-                    🏎️ Garage (14 Autos)
+                    🏎️ Garage (20 Autos)
                 </button>
                 <button id="tabTuningBtn" type="button" class="px-4 py-2.5 rounded-t-xl font-display text-xs sm:text-sm font-bold tracking-wider uppercase border-b-2 border-transparent text-slate-400 hover:text-white transition">
                     🔧 Tuning (5 Stufen)
@@ -306,7 +317,7 @@
             <!-- Footer mit Start-Button & Steuerungs-Hinweis -->
             <div class="px-5 py-3.5 border-t border-white/10 bg-slate-950/70 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div class="text-xs text-slate-300 text-center sm:text-left">
-                    <span class="text-cyan-300 font-bold">Offene 3D-Straße:</span> Keine Seitenwände – drifte nahtlos von Rand zu Rand und ramme Verfolger!
+                    <span class="text-cyan-300 font-bold">Offene 3D-Straße:</span> Keine Seitenwände – drifte nahtlos, ramme Polizei &amp; hole den Heli per EMP vom Himmel!
                 </div>
                 <button id="startRaceBtn" type="button" class="btn-primary-glow w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-teal-300 to-pink-500 text-slate-950 font-display text-base sm:text-lg font-black tracking-wider uppercase active:scale-95 transition shadow-xl">
                     ▶ Rennen starten
@@ -319,13 +330,13 @@
         /**
          * ============================================================================
          * DRIFT ROAD 3D - OPEN HIGHWAY ARCADE RACER (THREE.JS)
-         * Vollständige 3D-Engine mit Verfolgerkamera, 14 3D-Fahrzeugen,
-         * 5-Stufen-Tuning, 5-Sterne-Wanted-System (inkl. 3D-Helikopter-Boss),
-         * EMP, Nitro, Web-Audio-Synthesizer & Multi-Touch-Steuerung
+         * Vollständige 3D-Engine mit Verfolgerkamera, 20 3D-Fahrzeugen,
+         * 5-Stufen-Tuning, 5-Sterne-Wanted-System (inkl. abstürzbarem &
+         * nachspawnendem 3D-Helikopter-Boss), EMP, Nitro, Web-Audio & Multi-Touch
          * ============================================================================
          */
 
-        // --- 1. KONFIGURATION: 14 FAHRZEUGE ---
+        // --- 1. KONFIGURATION: 20 FAHRZEUGE ---
         const CARS = [
             {
                 id: 'street_runner',
@@ -521,6 +532,91 @@
                 primaryColor: '#ffd166',
                 accentColor: '#ff007f',
                 glowColor: 'rgba(255, 209, 102, 0.95)',
+                bodyStyle: 'hyper'
+            },
+            // --- 6 NEUE HIGH-END FAHRZEUGE ---
+            {
+                id: 'nebula_rs',
+                name: 'Nebula RS',
+                category: 'Hypercar',
+                price: 16500,
+                speed: 96,
+                drift: 97,
+                nitro: 95,
+                armor: 90,
+                primaryColor: '#06b6d4',
+                accentColor: '#a855f7',
+                glowColor: 'rgba(6, 182, 212, 0.9)',
+                bodyStyle: 'hyper'
+            },
+            {
+                id: 'obsidian_v8',
+                name: 'Obsidian V8',
+                category: 'Muscle / Takedown',
+                price: 18500,
+                speed: 94,
+                drift: 90,
+                nitro: 94,
+                armor: 99,
+                primaryColor: '#1e293b',
+                accentColor: '#f59e0b',
+                glowColor: 'rgba(245, 158, 11, 0.88)',
+                bodyStyle: 'muscle'
+            },
+            {
+                id: 'crimson_drift',
+                name: 'Crimson Drift',
+                category: 'Hypercar',
+                price: 21000,
+                speed: 98,
+                drift: 99,
+                nitro: 96,
+                armor: 92,
+                primaryColor: '#ef4444',
+                accentColor: '#ffffff',
+                glowColor: 'rgba(239, 68, 68, 0.92)',
+                bodyStyle: 'wedge'
+            },
+            {
+                id: 'cyber_monarch',
+                name: 'Cyber Monarch',
+                category: 'Apex Hypercar',
+                price: 24000,
+                speed: 99,
+                drift: 98,
+                nitro: 99,
+                armor: 95,
+                primaryColor: '#10b981',
+                accentColor: '#ff007f',
+                glowColor: 'rgba(16, 185, 129, 0.92)',
+                bodyStyle: 'hyper'
+            },
+            {
+                id: 'solar_apex',
+                name: 'Solar Apex',
+                category: 'Apex Hypercar',
+                price: 27500,
+                speed: 100,
+                drift: 99,
+                nitro: 100,
+                armor: 97,
+                primaryColor: '#facc15',
+                accentColor: '#f97316',
+                glowColor: 'rgba(250, 204, 21, 0.95)',
+                bodyStyle: 'hyper'
+            },
+            {
+                id: 'infinity_zero',
+                name: 'Infinity Zero',
+                category: 'Ultimate Hypercar',
+                price: 32000,
+                speed: 100,
+                drift: 100,
+                nitro: 100,
+                armor: 100,
+                primaryColor: '#f8fafc',
+                accentColor: '#00f5d4',
+                glowColor: 'rgba(0, 245, 212, 1)',
                 bodyStyle: 'hyper'
             }
         ];
@@ -877,11 +973,10 @@
         const canvas = document.getElementById('gameCanvas');
         const floatingTextLayer = document.getElementById('floatingTextLayer');
 
-        // 3D-Weltkoordinaten: X = Querposition (-ROAD_HALF_W bis +ROAD_HALF_W), Z = Tiefe (-Z nach vorne, +Z zur Kamera)
         const ROAD_HALF_W = 14.0;
         const ROAD_WIDTH = ROAD_HALF_W * 2;
         const LANE_COUNT = 5;
-        const WORLD_SCALE = 0.085; // Umrechnung von Geschwindigkeitswerten in 3D-Einheiten/Sekunde
+        const WORLD_SCALE = 0.085;
 
         let renderer, scene, camera;
         let ambientLight, dirLight, carSpotLight;
@@ -899,7 +994,7 @@
         let height = window.innerHeight;
 
         const state = {
-            mode: 'MENU', // 'MENU' | 'PLAYING'
+            mode: 'MENU',
             score: 0,
             distance: 0,
             runCredits: 0,
@@ -954,14 +1049,21 @@
             invulnTimer: 0
         };
 
+        // Helikopter-Boss mit HP, Absturz-Physik & unendlichen Respawn-Wellen
         const helicopter = {
             active: false,
+            crashing: false,
+            crashTimer: 0,
+            respawnTimer: 0,
+            wave: 1,
+            hp: 100,
+            maxHp: 100,
             x: 0,
             y: 22,
             z: -14,
             rotorAngle: 0,
             attackTimer: 3.5,
-            strikeZone: null // { x, z, radius, timer, maxTimer, ringMesh, fillMesh }
+            strikeZone: null
         };
 
         let trafficCars = [];
@@ -1001,7 +1103,6 @@
             camera.position.set(0, 7.2, 13.5);
             camera.lookAt(0, 1.2, -10);
 
-            // Beleuchtung
             ambientLight = new THREE.AmbientLight(0xdbeafe, 0.72);
             scene.add(ambientLight);
 
@@ -1013,7 +1114,6 @@
             carSpotLight.position.set(0, 4.5, 3);
             scene.add(carSpotLight);
 
-            // Endloser 3D-Highway (Asphalt-Fläche)
             const roadGeo = new THREE.PlaneGeometry(ROAD_WIDTH, 320);
             roadMat = new THREE.MeshStandardMaterial({
                 color: ZONES[0].roadHex,
@@ -1025,7 +1125,6 @@
             roadMesh.position.set(0, 0, -110);
             scene.add(roadMesh);
 
-            // Dunkles Außengelände links und rechts unter den Gebäuden
             const groundGeo = new THREE.PlaneGeometry(260, 320);
             const groundMat = new THREE.MeshBasicMaterial({ color: 0x030610 });
             const groundMesh = new THREE.Mesh(groundGeo, groundMat);
@@ -1033,7 +1132,6 @@
             groundMesh.position.set(0, -0.05, -110);
             scene.add(groundMesh);
 
-            // Fahrbahnmarkierungen (scrollende 3D-Leuchtstreifen)
             const laneWidth = ROAD_WIDTH / LANE_COUNT;
             const dashGeo = new THREE.PlaneGeometry(0.22, 4.2);
             const dashMat = new THREE.MeshBasicMaterial({
@@ -1053,7 +1151,6 @@
                 }
             }
 
-            // Screen-Wrap-Indikator-Lichtstreifen an den offenen Außenkanten (keine Wände!)
             const edgeGeo = new THREE.PlaneGeometry(0.32, 320);
             const edgeMat = new THREE.MeshBasicMaterial({
                 color: ZONES[0].edgeHex,
@@ -1068,13 +1165,9 @@
                 edgeStrips.push(strip);
             });
 
-            // 3D-Umgebungs-Objekte links & rechts der Straße (Wolkenkratzer / Hafenkräne / Felsen / Pylone)
             buildRoadsideProps();
-
-            // 3D-Garage Show-Podest (nur im Menü sichtbar)
             buildShowPedestal();
 
-            // Energie-Schild-Kuppel um das Spielerauto
             const shieldGeo = new THREE.SphereGeometry(2.85, 24, 18);
             const shieldMat = new THREE.MeshBasicMaterial({
                 color: 0x00f5d4,
@@ -1086,10 +1179,7 @@
             shieldSphereMesh.visible = false;
             scene.add(shieldSphereMesh);
 
-            // 3D-Polizei-Helikopter-Boss aufbauen
             buildHelicopterMesh();
-
-            // Erstes Spieler-3D-Auto bauen
             rebuildPlayerCarMesh();
         }
 
@@ -1169,7 +1259,6 @@
                 accentColor = '#ffffff',
                 bodyStyle = 'coupe',
                 isPolice = false,
-                policeType = 'patrol',
                 scale = 1.0
             } = options;
 
@@ -1196,7 +1285,6 @@
                 roughness: 0.8
             });
 
-            // Karosserie-Proportionen je nach bodyStyle
             let bodyW = 2.05;
             let bodyH = 0.62;
             let bodyL = 4.25;
@@ -1241,32 +1329,26 @@
                 hasSpoiler = false;
             }
 
-            // Haupt-Chassis
             const chassis = new THREE.Mesh(new THREE.BoxGeometry(bodyW, bodyH, bodyL), primaryMat);
             chassis.position.y = 0.42 + bodyH / 2;
             root.add(chassis);
 
-            // Front-Splitter / Stoßstange
             const frontBumper = new THREE.Mesh(new THREE.BoxGeometry(bodyW * 1.03, 0.24, 0.45), darkMat);
             frontBumper.position.set(0, 0.42, -bodyL / 2 - 0.05);
             root.add(frontBumper);
 
-            // Rennstreifen über Motorhaube & Dach
             const stripe = new THREE.Mesh(new THREE.BoxGeometry(bodyW * 0.26, bodyH + 0.02, bodyL * 0.98), accentMat);
             stripe.position.y = 0.42 + bodyH / 2;
             root.add(stripe);
 
-            // Kabine / Cockpit
             const cabin = new THREE.Mesh(new THREE.BoxGeometry(cabinW, cabinH, cabinL), glassMat);
             cabin.position.set(0, 0.42 + bodyH + cabinH * 0.45, cabinZ);
             root.add(cabin);
 
-            // Dach-Deckel in Wagenfarbe
             const roof = new THREE.Mesh(new THREE.BoxGeometry(cabinW * 0.92, 0.08, cabinL * 0.82), primaryMat);
             roof.position.set(0, 0.42 + bodyH + cabinH * 0.9, cabinZ);
             root.add(roof);
 
-            // Heckspoiler für Sportwagen & Hypercars
             if (hasSpoiler) {
                 const wing = new THREE.Mesh(new THREE.BoxGeometry(bodyW * 1.04, 0.09, 0.34), accentMat);
                 wing.position.set(0, 0.42 + bodyH + 0.34, bodyL / 2 - 0.22);
@@ -1279,7 +1361,6 @@
                 });
             }
 
-            // Scheinwerfer vorne (leuchtend weiß/cyan)
             const headMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
             [-bodyW * 0.34, bodyW * 0.34].forEach(hx => {
                 const hl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.1), headMat);
@@ -1287,7 +1368,6 @@
                 root.add(hl);
             });
 
-            // Rücklichter hinten (leuchtend rot/pink)
             const tailMat = new THREE.MeshBasicMaterial({ color: 0xff0055 });
             [-bodyW * 0.32, bodyW * 0.32].forEach(tx => {
                 const tl = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.15, 0.1), tailMat);
@@ -1295,7 +1375,6 @@
                 root.add(tl);
             });
 
-            // Unterboden-Neon-Glow
             const underGlowMat = new THREE.MeshBasicMaterial({
                 color: isPolice ? 0x3b82f6 : new THREE.Color(primaryColor),
                 transparent: true,
@@ -1307,7 +1386,6 @@
             underGlow.position.y = 0.04;
             root.add(underGlow);
 
-            // 4 rotierende 3D-Räder
             const wheelGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.32, 16);
             wheelGeo.rotateZ(Math.PI / 2);
             const rimGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.34, 12);
@@ -1333,7 +1411,6 @@
                 wheels.push(wGroup);
             });
 
-            // Polizei-Blaulichtbalken auf dem Dach
             let redLightMat = null;
             let blueLightMat = null;
             if (isPolice) {
@@ -1394,11 +1471,9 @@
             });
             const trimMat = new THREE.MeshBasicMaterial({ color: 0xff007f });
 
-            // Rumpf
             const hull = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.6, 4.6), hullMat);
             heliGroup.add(hull);
 
-            // Cockpit-Glas
             const canopy = new THREE.Mesh(
                 new THREE.BoxGeometry(2.05, 1.1, 1.6),
                 new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65 })
@@ -1406,16 +1481,13 @@
             canopy.position.set(0, -0.1, 2.2);
             heliGroup.add(canopy);
 
-            // Neon-Streifen
             const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.28, 0.22, 4.7), trimMat);
             heliGroup.add(stripe);
 
-            // Heckausleger
             const tail = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.65, 4.5), hullMat);
             tail.position.set(0, 0.25, -4.1);
             heliGroup.add(tail);
 
-            // Hauptrotor
             const mainRotorGroup = new THREE.Group();
             mainRotorGroup.position.set(0, 1.05, 0);
             const rotorMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0 });
@@ -1425,7 +1497,6 @@
             mainRotorGroup.add(blade2);
             heliGroup.add(mainRotorGroup);
 
-            // Suchscheinwerfer-Kegel nach unten
             const coneGeo = new THREE.ConeGeometry(4.6, 15.5, 24, 1, true);
             const coneMat = new THREE.MeshBasicMaterial({
                 color: 0xffffff,
@@ -1447,7 +1518,70 @@
             };
         }
 
-        // --- 9. RESIZE HANDLER ---
+        // --- 9. HELIKOPTER-SCHADEN, ABSTURZ & RESPAWN ---
+        function damageHelicopter(amount, sourceLabel = 'TREFFER') {
+            if (!helicopter.active || helicopter.crashing) return;
+
+            helicopter.hp = Math.max(0, helicopter.hp - amount);
+            spawnExplosion(helicopter.x, helicopter.y, helicopter.z, 0xc084fc, 14);
+            spawnExplosion(helicopter.x, helicopter.y, helicopter.z, 0xffd166, 10);
+            triggerShake(0.28, 0.55);
+            addFloatingText(helicopter.x, helicopter.y - 1.5, helicopter.z, `${sourceLabel} -${amount} HP`, '#ff007f');
+            updateHelicopterHUD();
+
+            if (helicopter.hp <= 0) {
+                triggerHelicopterCrash();
+            }
+        }
+
+        function triggerHelicopterCrash() {
+            if (helicopter.crashing) return;
+            helicopter.crashing = true;
+            helicopter.active = false;
+            helicopter.crashTimer = 0;
+
+            if (helicopter.strikeZone) {
+                scene.remove(helicopter.strikeZone.ringMesh);
+                scene.remove(helicopter.strikeZone.fillMesh);
+                helicopter.strikeZone = null;
+            }
+
+            sound.playTakedown();
+            state.slowMoTimer = 0.25;
+            triggerShake(0.6, 0.9);
+            spawnExplosion(helicopter.x, helicopter.y, helicopter.z, 0xff007f, 26);
+            spawnExplosion(helicopter.x, helicopter.y, helicopter.z, 0xffd166, 20);
+            addFloatingText(helicopter.x, helicopter.y, helicopter.z, 'HELIKOPTER STÜRZT AB!', '#ffd166');
+            updateHelicopterHUD();
+        }
+
+        function updateHelicopterHUD() {
+            const hudBar = document.getElementById('heliHudBar');
+            if (!hudBar) return;
+
+            if (!helicopter.active && !helicopter.crashing) {
+                hudBar.classList.add('hidden');
+                return;
+            }
+
+            hudBar.classList.remove('hidden');
+            const titleEl = document.getElementById('heliHudTitle');
+            const textEl = document.getElementById('heliHpText');
+            const fillEl = document.getElementById('heliHpBarFill');
+
+            if (helicopter.crashing) {
+                titleEl.textContent = '🔥 STÜRZT AB!';
+                textEl.textContent = '0/' + helicopter.maxHp + ' HP';
+                fillEl.style.width = '0%';
+            } else {
+                const pct = Math.max(0, Math.min(100, (helicopter.hp / helicopter.maxHp) * 100));
+                titleEl.textContent = `HELI-BOSS (WELLE ${helicopter.wave})`;
+                textEl.textContent = `${Math.ceil(helicopter.hp)}/${helicopter.maxHp} HP`;
+                fillEl.style.width = `${pct}%`;
+            }
+        }
+
+        // --- 10. RESIZE HANDLER ---
         function resizeCanvas() {
             width = window.innerWidth;
             height = window.innerHeight;
@@ -1458,7 +1592,7 @@
             }
         }
 
-        // --- 10. FAHRZEUG- & TUNING-WERTE BERECHNEN ---
+        // --- 11. FAHRZEUG- & TUNING-WERTE BERECHNEN ---
         function getSelectedCar() {
             return CARS.find(c => c.id === saveData.selectedCar) || CARS[0];
         }
@@ -1481,7 +1615,7 @@
             };
         }
 
-        // --- 11. MISSIONEN ---
+        // --- 12. MISSIONEN ---
         const MISSION_POOL = [
             { type: 'TAKEDOWNS', label: '3 Polizei-Takedowns', target: 3, reward: 160 },
             { type: 'COINS', label: '25 Neon-Credits sammeln', target: 25, reward: 140 },
@@ -1526,7 +1660,7 @@
             document.getElementById('missionProgressBar').style.width = `${pct}%`;
         }
 
-        // --- 12. 3D-SZENEN-BEREINIGUNG ---
+        // --- 13. 3D-SZENEN-BEREINIGUNG ---
         function clearDynamic3DObjects() {
             trafficCars.forEach(c => scene.remove(c.obj.mesh));
             policeCars.forEach(c => scene.remove(c.obj.mesh));
@@ -1543,7 +1677,10 @@
                 scene.remove(helicopter.strikeZone.fillMesh);
                 helicopter.strikeZone = null;
             }
-            if (helicopterObj) helicopterObj.mesh.visible = false;
+            if (helicopterObj) {
+                helicopterObj.mesh.visible = false;
+                helicopterObj.mesh.rotation.set(0, 0, 0);
+            }
             if (shieldSphereMesh) shieldSphereMesh.visible = false;
 
             trafficCars = [];
@@ -1557,7 +1694,7 @@
             floatingTexts = [];
         }
 
-        // --- 13. SPIELSTART & GAME OVER ---
+        // --- 14. SPIELSTART & GAME OVER ---
         function startGame() {
             sound.init();
             rebuildPlayerCarMesh();
@@ -1609,8 +1746,17 @@
             showPedestalGroup.visible = false;
 
             helicopter.active = false;
-            helicopter.y = 28;
-            helicopter.z = -15;
+            helicopter.crashing = false;
+            helicopter.crashTimer = 0;
+            helicopter.respawnTimer = 0;
+            helicopter.wave = 1;
+            helicopter.maxHp = 100;
+            helicopter.hp = 100;
+            helicopter.x = 0;
+            helicopter.y = 22;
+            helicopter.z = -14;
+            helicopter.attackTimer = 3.5;
+            updateHelicopterHUD();
 
             assignNewMission();
             updateWantedUI();
@@ -1629,6 +1775,11 @@
             if (finalScore > saveData.highScore) saveData.highScore = finalScore;
             if (finalDist > saveData.bestDistance) saveData.bestDistance = finalDist;
             persistSaveData();
+
+            helicopter.active = false;
+            helicopter.crashing = false;
+            helicopter.respawnTimer = 0;
+            updateHelicopterHUD();
 
             clearDynamic3DObjects();
             applyZoneTheme(0);
@@ -1649,7 +1800,7 @@
             renderMenuUI();
         }
 
-        // --- 14. AKTIONEN: NITRO & EMP ---
+        // --- 15. AKTIONEN: NITRO & EMP ---
         function triggerNitro() {
             if (state.mode !== 'PLAYING') return;
             if (player.isBoosting || player.nitro < 25) return;
@@ -1669,7 +1820,6 @@
             sound.playEmp();
             triggerShake(0.35, 0.65);
 
-            // 3D-EMP-Schockwellenring auf dem Asphalt
             const ringGeo = new THREE.RingGeometry(0.6, 1.0, 48);
             const ringMat = new THREE.MeshBasicMaterial({
                 color: 0xc084fc,
@@ -1689,6 +1839,13 @@
                 maxRadius: stats.empRadius * 1.35
             });
 
+            // EMP trifft den Helikopter-Boss für 45 HP
+            let hitHeli = false;
+            if (helicopter.active && !helicopter.crashing) {
+                hitHeli = true;
+                damageHelicopter(45, 'HELI EMP-TREFFER');
+            }
+
             let hitCount = 0;
             for (let i = policeCars.length - 1; i >= 0; i--) {
                 const cop = policeCars[i];
@@ -1699,7 +1856,6 @@
                 }
             }
 
-            // Straßensperren im Radius wegsprengen
             for (let i = roadblocks.length - 1; i >= 0; i--) {
                 const rb = roadblocks[i];
                 if (Math.hypot(wrappedDx(player.x, rb.x), rb.z - player.z) <= stats.empRadius * 1.1) {
@@ -1711,12 +1867,12 @@
 
             if (hitCount > 0) {
                 advanceMission('EMP_HITS', hitCount);
-            } else {
+            } else if (!hitHeli) {
                 addFloatingText(player.x, 2.5, player.z, 'EMP SCHOCKWELLE!', '#c084fc');
             }
         }
 
-        // --- 15. HILFSFUNKTIONEN: 3D-EFFEKTE, SPAWNS & SCREEN-WRAPPING ---
+        // --- 16. HILFSFUNKTIONEN: 3D-EFFEKTE, SPAWNS & SCREEN-WRAPPING ---
         function triggerShake(duration, intensity) {
             state.shakeTimer = Math.max(state.shakeTimer, duration);
             state.shakeIntensity = Math.max(state.shakeIntensity, intensity);
@@ -1790,9 +1946,13 @@
 
             addFloatingText(cop.x, 2.2, cop.z, `${reason} +${reward} CR (${state.combo}x)`, '#ffd166');
             advanceMission('TAKEDOWNS', 1);
+
+            // Polizei-Takedown während Helikopter aktiv ist -> -25 HP Schaden am Helikopter
+            if (helicopter.active && !helicopter.crashing) {
+                damageHelicopter(25, 'TAKEDOWN-TREFFER');
+            }
         }
 
-        // Nahtloses Screen-Wrapping auf der offenen 3D-Straße (-ROAD_HALF_W bis +ROAD_HALF_W)
         function wrapX(x) {
             const limit = ROAD_HALF_W + 0.8;
             if (x < -limit) return limit;
@@ -1925,7 +2085,6 @@
                 accentColor,
                 bodyStyle: type === 'swat' ? 'heavy' : 'coupe',
                 isPolice: true,
-                policeType: type,
                 scale: type === 'swat' ? 1.12 : 1.0
             });
             obj.mesh.position.set(x, 0, z);
@@ -2012,9 +2171,8 @@
             });
         }
 
-        // --- 16. HAUPT-UPDATE-LOGIK (3D SIMULATION) ---
+        // --- 17. HAUPT-UPDATE-LOGIK (3D SIMULATION) ---
         function update(rawDt) {
-            // Menü-Modus: Auto dreht sich auf dem beleuchteten 3D-Podest & Highway scrollt
             if (state.mode === 'MENU') {
                 rebuildPlayerCarMesh();
                 state.menuOrbitAngle += rawDt * 0.65;
@@ -2027,7 +2185,6 @@
                     showPedestalGroup.rotation.y = -state.menuOrbitAngle * 0.5;
                 }
 
-                // Sanfte Kamera-Position für Garage-Ansicht
                 camera.position.lerp(new THREE.Vector3(0, 4.6, 9.8), Math.min(1, rawDt * 4));
                 camera.fov += (54 - camera.fov) * Math.min(1, rawDt * 4);
                 camera.updateProjectionMatrix();
@@ -2044,18 +2201,15 @@
 
             const stats = getPlayerStats();
 
-            // Powerup-Timer
             if (state.powerups.magnet > 0) state.powerups.magnet = Math.max(0, state.powerups.magnet - dt);
             if (state.powerups.shield > 0) state.powerups.shield = Math.max(0, state.powerups.shield - dt);
             if (state.powerups.doubleScore > 0) state.powerups.doubleScore = Math.max(0, state.powerups.doubleScore - dt);
 
-            // Combo-Timer
             if (state.combo > 1) {
                 state.comboTimer -= dt;
                 if (state.comboTimer <= 0) state.combo = 1;
             }
 
-            // Geschwindigkeit & Nitro
             const difficultyScale = 1 + Math.min(0.65, state.distance / 5500);
             const targetBaseSpeed = Math.min(stats.maxSpeed, stats.baseSpeed * difficultyScale);
 
@@ -2073,7 +2227,6 @@
 
             const worldForwardSpeed = player.speed * WORLD_SCALE;
 
-            // Lenkung & Drift-Physik auf der offenen 3D-Straße
             const steerDir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
             if (steerDir !== 0) {
                 player.vx += steerDir * stats.steerAccel * dt;
@@ -2089,7 +2242,6 @@
             player.angle += (targetAngle - player.angle) * Math.min(1, dt * 13);
             player.driftFactor = Math.min(1, Math.abs(player.angle) / 0.36);
 
-            // 3D-Spielerauto transformieren (inkl. realistischer Karosserie-Neigung/Body-Roll beim Driften)
             playerCarObj.mesh.position.set(player.x, 0, player.z);
             playerCarObj.mesh.rotation.y = -player.angle;
             playerCarObj.mesh.rotation.z = player.angle * 0.26;
@@ -2098,14 +2250,12 @@
                 w.rotation.x -= worldForwardSpeed * dt * 1.4;
             });
 
-            // Blinken bei Unverwundbarkeit
             if (player.invulnTimer > 0) {
                 playerCarObj.mesh.visible = Math.floor(player.invulnTimer * 18) % 2 === 0;
             } else {
                 playerCarObj.mesh.visible = true;
             }
 
-            // Licht & Schild mit dem Auto mitführen
             carSpotLight.position.set(player.x, 4.5, player.z + 2.5);
             if (state.powerups.shield > 0) {
                 shieldSphereMesh.visible = true;
@@ -2115,7 +2265,6 @@
                 shieldSphereMesh.visible = false;
             }
 
-            // Dynamische 3D-Verfolgerkamera (folgt dem Auto mit sanfter Trägheit, Drift-Roll & Nitro-FOV)
             const targetFov = player.isBoosting ? 76 : 62 + player.driftFactor * 4;
             camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 6);
             camera.updateProjectionMatrix();
@@ -2137,10 +2286,8 @@
             camera.lookAt(player.x * 0.85, 1.1, -12);
             camera.rotation.z = -player.angle * 0.14;
 
-            // 3D-Autobahn & Seitenkulisse scrollen
             scrollHighwayEnvironment(dt, worldForwardSpeed);
 
-            // Drift-Bonus, EMP-Aufladung, 3D-Reifenspuren & Partikel
             if (player.driftFactor > 0.32) {
                 const driftDist = (player.speed * dt) / 14;
                 state.score += driftDist * 1.4 * state.combo * (state.powerups.doubleScore > 0 ? 2 : 1);
@@ -2148,7 +2295,6 @@
                 player.empCharge = Math.min(100, player.empCharge + 9.5 * stats.empChargeRate * dt);
                 advanceMission('DRIFT_DIST', driftDist);
 
-                // 3D-Reifenspuren auf den Asphalt legen
                 if (Math.random() < 0.75) {
                     const cos = Math.cos(-player.angle);
                     const sin = Math.sin(-player.angle);
@@ -2170,7 +2316,6 @@
                     });
                 }
 
-                // Drift-Funken
                 if (Math.random() < 0.65) {
                     const sparkColor = player.isBoosting ? 0x00f5d4 : new THREE.Color(stats.car.primaryColor).getHex();
                     const pMat = new THREE.MeshBasicMaterial({ color: sparkColor, transparent: true, opacity: 0.95 });
@@ -2189,7 +2334,6 @@
                 }
             }
 
-            // 3D-Nitro-Flammen aus dem Auspuff
             if (player.isBoosting) {
                 const flameColor = Math.random() < 0.5 ? 0x00f5d4 : 0xff007f;
                 const fMat = new THREE.MeshBasicMaterial({ color: flameColor, transparent: true, opacity: 0.95 });
@@ -2207,7 +2351,6 @@
                 });
             }
 
-            // Distanz, Punkte & Zonen-Fortschritt
             const stepMeters = (player.speed * dt) / 14;
             state.distance += stepMeters;
             state.score += stepMeters * state.combo * (state.powerups.doubleScore > 0 ? 2 : 1);
@@ -2225,20 +2368,50 @@
                 showZoneBanner(ZONES[newZoneIdx]);
             }
 
-            // Wanted-Level (1 bis 5 Sterne)
+            // Wanted-Level
             state.wantedHeat = Math.min(100, state.wantedHeat + dt * 1.45);
             const calculatedStars = Math.min(5, Math.max(1, Math.floor(state.wantedHeat / 20) + 1));
             if (calculatedStars !== state.wantedStars) {
                 state.wantedStars = calculatedStars;
                 updateWantedUI();
-                if (state.wantedStars === 5 && !helicopter.active) {
+                if (state.wantedStars === 5 && !helicopter.active && !helicopter.crashing && helicopter.respawnTimer <= 0) {
                     helicopter.active = true;
+                    helicopter.crashing = false;
+                    helicopter.maxHp = 100 + (helicopter.wave - 1) * 20;
+                    helicopter.hp = helicopter.maxHp;
                     helicopter.x = 0;
-                    helicopter.y = 26;
+                    helicopter.y = 28;
                     helicopter.z = -15;
                     helicopter.attackTimer = 3.0;
-                    helicopterObj.mesh.visible = true;
-                    addFloatingText(player.x, 3.2, player.z, '5 STERNE: HELIKOPTER-BOSS!', '#ff007f');
+                    if (helicopterObj) {
+                        helicopterObj.mesh.visible = true;
+                        helicopterObj.mesh.rotation.set(0, 0, 0);
+                    }
+                    updateHelicopterHUD();
+                    addFloatingText(player.x, 3.2, player.z, `5 STERNE: HELIKOPTER-BOSS (WELLE ${helicopter.wave})!`, '#ff007f');
+                }
+            }
+
+            // Respawn-Countdown für die nächste Helikopter-Welle
+            if (state.wantedStars === 5 && !helicopter.active && !helicopter.crashing && helicopter.respawnTimer > 0) {
+                helicopter.respawnTimer -= dt;
+                if (helicopter.respawnTimer <= 0) {
+                    helicopter.respawnTimer = 0;
+                    helicopter.wave++;
+                    helicopter.maxHp = 100 + (helicopter.wave - 1) * 20;
+                    helicopter.hp = helicopter.maxHp;
+                    helicopter.active = true;
+                    helicopter.crashing = false;
+                    helicopter.x = 0;
+                    helicopter.y = 28;
+                    helicopter.z = -15;
+                    helicopter.attackTimer = 3.0;
+                    if (helicopterObj) {
+                        helicopterObj.mesh.visible = true;
+                        helicopterObj.mesh.rotation.set(0, 0, 0);
+                    }
+                    updateHelicopterHUD();
+                    addFloatingText(player.x, 3.2, player.z, `NEUER HELIKOPTER (WELLE ${helicopter.wave})!`, '#ff007f');
                 }
             }
 
@@ -2273,7 +2446,7 @@
                 state.spawnTimers.roadblock = 12 + Math.random() * 6;
             }
 
-            // Zivilen 3D-Verkehr aktualisieren
+            // Ziviler Verkehr
             for (let i = trafficCars.length - 1; i >= 0; i--) {
                 const car = trafficCars[i];
                 car.z += (player.speed - car.speed) * WORLD_SCALE * dt;
@@ -2283,7 +2456,6 @@
                 const dx = Math.abs(wrappedDx(player.x, car.x));
                 const dz = Math.abs(player.z - car.z);
 
-                // Near-Miss
                 if (!car.nearMissed && dz < 3.4 && dx > (player.width + car.width) * 0.5 && dx < 4.8) {
                     car.nearMissed = true;
                     const bonus = 40 * state.combo;
@@ -2293,7 +2465,6 @@
                     advanceMission('NEAR_MISS', 1);
                 }
 
-                // Kollision Spieler <-> Verkehr
                 if (dx < (player.width + car.width) * 0.45 && dz < (player.length + car.length) * 0.45) {
                     if (player.isBoosting || state.powerups.shield > 0) {
                         spawnExplosion(car.x, 1.0, car.z, 0x38bdf8, 18);
@@ -2318,7 +2489,7 @@
                 }
             }
 
-            // 3D-Straßensperren aktualisieren
+            // Straßensperren
             for (let i = roadblocks.length - 1; i >= 0; i--) {
                 const rb = roadblocks[i];
                 rb.z += worldForwardSpeed * dt;
@@ -2350,12 +2521,11 @@
                 }
             }
 
-            // Verfolgende 3D-Polizeiwagen aktualisieren
+            // Polizeiwagen
             for (let i = policeCars.length - 1; i >= 0; i--) {
                 const cop = policeCars[i];
                 cop.sirenPhase += dt * 13;
 
-                // Blinkendes 3D-Blaulicht auf dem Dach
                 const redOn = Math.sin(cop.sirenPhase) > 0;
                 if (cop.obj.redLightMat && cop.obj.blueLightMat) {
                     cop.obj.redLightMat.color.setHex(redOn ? 0xff2222 : 0x450a0a);
@@ -2380,7 +2550,6 @@
                 cop.obj.mesh.rotation.z = cop.angle * 0.22;
                 cop.obj.wheels.forEach(w => { w.rotation.x -= worldForwardSpeed * dt * 1.4; });
 
-                // Kollision Spieler <-> Polizei (Takedown-System)
                 const distX = Math.abs(wrappedDx(player.x, cop.x));
                 const distZ = Math.abs(player.z - cop.z);
 
@@ -2412,8 +2581,44 @@
                 }
             }
 
-            // 5-Sterne 3D-Helikopter-Boss
-            if (helicopter.active && helicopterObj) {
+            // Helikopter-Absturz-Animation
+            if (helicopter.crashing && helicopterObj) {
+                helicopterObj.mesh.visible = true;
+                helicopter.crashTimer += dt;
+                helicopter.y -= (6.5 + helicopter.crashTimer * 9.0) * dt;
+                helicopter.z += 2.2 * dt;
+
+                helicopterObj.mainRotor.rotation.y += dt * 10;
+                helicopterObj.mesh.position.set(helicopter.x, helicopter.y, helicopter.z);
+                helicopterObj.mesh.rotation.y += dt * 6.5;
+                helicopterObj.mesh.rotation.z += dt * 4.5;
+
+                if (Math.random() < 0.85) {
+                    spawnExplosion(helicopter.x, helicopter.y, helicopter.z, Math.random() < 0.5 ? 0xf97316 : 0x1e293b, 3);
+                }
+
+                if (helicopter.y <= 0.8) {
+                    spawnExplosion(helicopter.x, 0.8, helicopter.z, 0xff007f, 34);
+                    spawnExplosion(helicopter.x, 0.8, helicopter.z, 0xffd166, 28);
+                    spawnExplosion(helicopter.x, 0.8, helicopter.z, 0xf97316, 24);
+                    sound.playCrash();
+                    triggerShake(0.65, 1.0);
+
+                    state.score += 2500;
+                    state.runCredits += 500;
+                    saveData.credits += 500;
+                    persistSaveData();
+                    addFloatingText(helicopter.x, 3.0, helicopter.z, 'BOOM! +2500 PKT • +500 CR', '#ffd166');
+
+                    helicopterObj.mesh.visible = false;
+                    helicopterObj.mesh.rotation.set(0, 0, 0);
+                    helicopter.crashing = false;
+                    helicopter.active = false;
+                    helicopter.respawnTimer = 6.0;
+                    updateHelicopterHUD();
+                }
+            } else if (helicopter.active && helicopterObj) {
+                // Aktiver Helikopter-Boss-Flug
                 helicopterObj.mesh.visible = true;
                 helicopterObj.mainRotor.rotation.y += dt * 28;
 
@@ -2423,6 +2628,7 @@
                 helicopter.z = -12 + Math.sin(performance.now() * 0.002) * 2.5;
 
                 helicopterObj.mesh.position.set(helicopter.x, helicopter.y, helicopter.z);
+                helicopterObj.mesh.rotation.y = 0;
                 helicopterObj.mesh.rotation.z = -dxHeli * 0.04;
 
                 if (!helicopter.strikeZone) {
@@ -2491,7 +2697,7 @@
                 }
             }
 
-            // 3D-Neon-Credits (Münzen) einsammeln
+            // Neon-Credits einsammeln
             const magnetRange = state.powerups.magnet > 0 ? 17.5 : 4.8;
             for (let i = coins.length - 1; i >= 0; i--) {
                 const c = coins[i];
@@ -2531,7 +2737,7 @@
                 }
             }
 
-            // 3D-Mystery-Geschenkkisten einsammeln
+            // Mystery-Kisten
             for (let i = crates.length - 1; i >= 0; i--) {
                 const cr = crates[i];
                 cr.z += worldForwardSpeed * 0.85 * dt;
@@ -2570,7 +2776,7 @@
                 }
             }
 
-            // 3D-Reifenspuren, Partikel, EMP-Wellen & 3D-projizierte Popups aktualisieren
+            // Reifenspuren, Partikel, EMP-Wellen & Floating Texts
             for (let i = tireMarks.length - 1; i >= 0; i--) {
                 const tm = tireMarks[i];
                 tm.mesh.position.z += worldForwardSpeed * dt;
@@ -2610,14 +2816,12 @@
 
             updateFloatingTexts(dt);
 
-            // Kontinuierlicher Motorensound & HUD
             const speedRatio = Math.min(1, (player.speed - 350) / 450);
             sound.updateContinuous(true, speedRatio, player.driftFactor, player.isBoosting);
             updateHUD();
         }
 
         function scrollHighwayEnvironment(dt, forwardSpeed) {
-            // Fahrbahnmarkierungen scrollen
             for (const dash of laneLines) {
                 dash.position.z += forwardSpeed * dt;
                 if (dash.position.z > 30) {
@@ -2625,7 +2829,6 @@
                 }
             }
 
-            // 3D-Gebäude / Seitenobjekte scrollen
             for (const prop of roadSideProps) {
                 prop.position.z += forwardSpeed * dt;
                 if (prop.position.z > 28) {
@@ -2671,7 +2874,7 @@
             }
         }
 
-        // --- 17. HUD & MENÜ UI AKTUALISIEREN ---
+        // --- 18. HUD & MENÜ UI AKTUALISIEREN ---
         function updateWantedUI() {
             const stars = document.querySelectorAll('#wantedStars .star');
             stars.forEach((el, idx) => {
@@ -2867,7 +3070,7 @@
             `;
         }
 
-        // --- 18. MULTI-TOUCH & TASTATUR-STEUERUNG ---
+        // --- 19. MULTI-TOUCH & TASTATUR-STEUERUNG ---
         function bindControls() {
             const btnLeft = document.getElementById('btnLeft');
             const btnRight = document.getElementById('btnRight');
@@ -2896,7 +3099,6 @@
             btnNitro.addEventListener('pointerdown', (e) => { e.preventDefault(); sound.init(); triggerNitro(); });
             btnEmp.addEventListener('pointerdown', (e) => { e.preventDefault(); sound.init(); triggerEmp(); });
 
-            // Direktes Multi-Touch auf dem 3D-Canvas (linke vs. rechte Bildschirmhälfte für iPad-Daumen)
             canvas.addEventListener('touchstart', handleCanvasTouches, { passive: false });
             canvas.addEventListener('touchmove', handleCanvasTouches, { passive: false });
             canvas.addEventListener('touchend', handleCanvasTouches, { passive: false });
@@ -2971,7 +3173,7 @@
             document.getElementById('startRaceBtn').addEventListener('click', startGame);
         }
 
-        // --- 19. HAUPTSCHLEIFE ---
+        // --- 20. HAUPTSCHLEIFE ---
         let lastTimestamp = performance.now();
         function gameLoop(timestamp) {
             const rawDt = Math.min(0.05, Math.max(0.001, (timestamp - lastTimestamp) / 1000));
